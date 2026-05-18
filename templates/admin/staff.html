@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>DoDo Admin - Nhân sự</title>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+  background:#f3f4f6;
+  color:#111827;
+}
+
+/* HEADER */
+
+.topbar{
+  height:56px;
+  background:#fff;
+  border-bottom:1px solid #e5e7eb;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 18px;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.logo-box{
+  width:36px;
+  height:36px;
+  border-radius:7px;
+  background:#f97316;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:800;
+}
+
+.logo-text{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  font-size:18px;
+  font-weight:800;
+}
+
+.logo-admin{
+  color:#f97316;
+  font-size:13px;
+}
+
+.logout{
+  font-size:14px;
+  color:#6b7280;
+  cursor:pointer;
+}
+
+/* NAV */
+
+.nav{
+  width:1150px;
+  margin:18px auto 0;
+  display:flex;
+  align-items:center;
+  gap:16px;
+  border-bottom:1px solid #e5e7eb;
+  padding-bottom:14px;
+}
+
+.nav button{
+  height:42px;
+  padding:0 22px;
+  border:none;
+  border-radius:14px;
+  background:transparent;
+  font-size:15px;
+  font-weight:700;
+  color:#4b5563;
+  cursor:pointer;
+}
+
+.nav .active{
+  background:#f97316;
+  color:#fff;
+}
+
+/* WRAPPER */
+
+.wrapper{
+  width:1150px;
+  margin:22px auto;
+}
+
+/* PANEL */
+
+.panel{
+  background:#fff;
+  border-radius:28px;
+  border:1px solid #e5e7eb;
+  overflow:hidden;
+  margin-bottom:28px;
+}
+
+/* PANEL TOP */
+
+.panel-top{
+  padding:20px 24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid #f1f5f9;
+}
+
+.panel-title{
+  font-size:20px;
+  font-weight:800;
+}
+
+.panel-sub{
+  margin-top:4px;
+  color:#9ca3af;
+  font-size:13px;
+}
+
+.panel-actions{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.search{
+  width:240px;
+  height:42px;
+  border:1px solid #e5e7eb;
+  border-radius:14px;
+  padding:0 14px;
+  outline:none;
+}
+
+.select-role{
+  height:42px;
+  border:1px solid #e5e7eb;
+  border-radius:14px;
+  padding:0 14px;
+  background:#fff;
+}
+
+.add-btn{
+  height:42px;
+  padding:0 20px;
+  border:none;
+  border-radius:14px;
+  background:#f97316;
+  color:#fff;
+  font-weight:700;
+  cursor:pointer;
+}
+
+/* TABLE */
+
+.table-header,
+.table-row{
+  display:grid;
+  grid-template-columns:2fr 1.2fr 1.2fr 1fr 1fr;
+  align-items:center;
+}
+
+.table-header{
+  padding:16px 24px;
+  border-bottom:1px solid #f1f5f9;
+  font-size:12px;
+  font-weight:700;
+  color:#9ca3af;
+}
+
+.table-row{
+  padding:18px 24px;
+  border-bottom:1px solid #f9fafb;
+}
+
+.user-name{
+  font-size:17px;
+  font-weight:800;
+  margin-bottom:4px;
+}
+
+.username{
+  font-size:13px;
+  color:#9ca3af;
+  font-weight:700;
+}
+
+.badge{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:8px 14px;
+  border-radius:999px;
+  font-size:11px;
+  font-weight:800;
+  width:max-content;
+}
+
+.admin{
+  background:#ffedd5;
+  color:#ea580c;
+}
+
+.kitchen{
+  background:#e0e7ff;
+  color:#4338ca;
+}
+
+.guest{
+  background:#d1fae5;
+  color:#059669;
+}
+
+.status{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:13px;
+  font-weight:700;
+}
+
+.dot{
+  width:9px;
+  height:9px;
+  border-radius:50%;
+}
+
+.active-dot{
+  background:#22c55e;
+}
+
+.inactive-dot{
+  background:#d1d5db;
+}
+
+.actions{
+  display:flex;
+  gap:8px;
+}
+
+.action-btn{
+  height:34px;
+  padding:0 14px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  font-size:12px;
+  font-weight:700;
+}
+
+.edit-btn{
+  background:#eef2ff;
+  color:#4338ca;
+}
+
+.delete-btn{
+  background:#fee2e2;
+  color:#dc2626;
+}
+
+.lock-btn{
+  background:#fef3c7;
+  color:#d97706;
+}
+
+/* PERMISSION */
+
+.permission-table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+.permission-table th{
+  background:#f8fafc;
+  color:#9ca3af;
+  font-size:12px;
+  font-weight:700;
+}
+
+.permission-table th,
+.permission-table td{
+  border:1px solid #e5e7eb;
+  padding:18px;
+  text-align:center;
+}
+
+.permission-role{
+  font-weight:800;
+  font-size:16px;
+}
+
+.permission-group{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px;
+}
+
+.permission-btn{
+  min-width:62px;
+  height:30px;
+  border:none;
+  border-radius:8px;
+  background:#f97316;
+  color:#fff;
+  font-size:11px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.permission-btn.off{
+  background:#f3f4f6;
+  color:#d1d5db;
+}
+
+/* MODAL */
+
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.45);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:999;
+}
+
+.modal.active{
+  display:flex;
+}
+
+.modal-box{
+  width:520px;
+  background:#fff;
+  border-radius:28px;
+  padding:28px;
+}
+
+.modal-title{
+  font-size:24px;
+  font-weight:800;
+  margin-bottom:24px;
+}
+
+.form-group{
+  margin-bottom:18px;
+}
+
+.form-label{
+  display:block;
+  margin-bottom:8px;
+  font-size:14px;
+  font-weight:700;
+}
+
+.form-input,
+.form-select{
+  width:100%;
+  height:48px;
+  border:1px solid #e5e7eb;
+  border-radius:14px;
+  padding:0 16px;
+  outline:none;
+}
+
+.modal-footer{
+  display:flex;
+  justify-content:flex-end;
+  gap:12px;
+  margin-top:28px;
+}
+
+.cancel-btn{
+  height:44px;
+  padding:0 18px;
+  border:none;
+  border-radius:14px;
+  background:#f3f4f6;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.save-btn{
+  height:44px;
+  padding:0 20px;
+  border:none;
+  border-radius:14px;
+  background:#f97316;
+  color:#fff;
+  font-weight:700;
+  cursor:pointer;
+}
+
+@media(max-width:1200px){
+
+  .wrapper,
+  .nav{
+    width:calc(100% - 24px);
+  }
+
+}
+
+@media(max-width:900px){
+
+  .table-header{
+    display:none;
+  }
+
+  .table-row{
+    grid-template-columns:1fr;
+    gap:16px;
+  }
+
+  .panel-actions{
+    flex-direction:column;
+    align-items:stretch;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<div class="topbar">
+
+  <div class="logo">
+
+    <div class="logo-box">
+      DD
+    </div>
+
+    <div class="logo-text">
+      <span>DoDo</span>
+      <span class="logo-admin">ADMIN</span>
+    </div>
+
+  </div>
+
+  <div class="logout">
+    Đăng xuất
+  </div>
+
+</div>
+
+<!-- NAV -->
+
+<div class="nav">
+
+  <button>Báo cáo</button>
+  <button>Thực đơn</button>
+  <button>Kho hàng</button>
+  <button>Quản lý bàn</button>
+  <button class="active">Nhân sự</button>
+
+</div>
+
+<!-- WRAPPER -->
+
+<div class="wrapper">
+
+  <!-- NHÂN VIÊN -->
+
+  <div class="panel">
+
+    <div class="panel-top">
+
+      <div>
+
+        <div class="panel-title">
+          DANH SÁCH NHÂN VIÊN
+        </div>
+
+        <div class="panel-sub">
+          Tổng số: <span id="totalStaff">4</span> nhân sự
+        </div>
+
+      </div>
+
+      <div class="panel-actions">
+
+        <input
+          type="text"
+          class="search"
+          id="searchInput"
+          placeholder="Tìm tên hoặc username..."
+        />
+
+        <select class="select-role" id="roleFilter">
+
+          <option value="ALL">
+            Tất cả vai trò
+          </option>
+
+          <option value="ADMIN">
+            ADMIN
+          </option>
+
+          <option value="KITCHEN">
+            KITCHEN
+          </option>
+
+          <option value="GUEST">
+            GUEST
+          </option>
+
+        </select>
+
+        <button class="add-btn" id="openModalBtn">
+          THÊM NHÂN VIÊN
+        </button>
+
+      </div>
+
+    </div>
+
+    <div class="table-header">
+
+      <div>HỌ VÀ TÊN / USERNAME</div>
+      <div>VAI TRÒ</div>
+      <div>NGÀY GIA NHẬP</div>
+      <div>TRẠNG THÁI</div>
+      <div>THAO TÁC</div>
+
+    </div>
+
+    <div id="staffList">
+
+      <!-- ITEM -->
+
+      <div class="table-row">
+
+        <div>
+
+          <div class="user-name">
+            Quản trị viên
+          </div>
+
+          <div class="username">
+            @admin
+          </div>
+
+        </div>
+
+        <div>
+
+          <span class="badge admin">
+            ADMIN
+          </span>
+
+        </div>
+
+        <div>
+          2024-01-01
+        </div>
+
+        <div class="status">
+
+          <div class="dot active-dot"></div>
+
+          ACTIVE
+
+        </div>
+
+        <div class="actions">
+
+          <button class="action-btn edit-btn">
+            Sửa
+          </button>
+
+          <button class="action-btn lock-btn">
+            Khóa
+          </button>
+
+          <button class="action-btn delete-btn">
+            Xóa
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- PHÂN QUYỀN -->
+
+  <div class="panel">
+
+    <div class="panel-top">
+
+      <div class="panel-title">
+        BẢNG PHÂN QUYỀN VAI TRÒ
+      </div>
+
+    </div>
+
+    <table class="permission-table">
+
+      <thead>
+
+        <tr>
+
+          <th>VAI TRÒ</th>
+          <th>THỰC ĐƠN</th>
+          <th>KHO HÀNG</th>
+          <th>SƠ ĐỒ BÀN</th>
+          <th>NHÂN SỰ</th>
+
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr>
+
+          <td class="permission-role">
+            ADMIN
+          </td>
+
+          <td>
+
+            <div class="permission-group">
+
+              <button class="permission-btn">
+                XEM
+              </button>
+
+              <button class="permission-btn">
+                THÊM
+              </button>
+
+              <button class="permission-btn">
+                SỬA
+              </button>
+
+              <button class="permission-btn">
+                XÓA
+              </button>
+
+            </div>
+
+          </td>
+
+          <td>
+
+            <div class="permission-group">
+
+              <button class="permission-btn">
+                XEM
+              </button>
+
+              <button class="permission-btn">
+                THÊM
+              </button>
+
+              <button class="permission-btn">
+                SỬA
+              </button>
+
+              <button class="permission-btn">
+                XÓA
+              </button>
+
+            </div>
+
+          </td>
+
+          <td>
+
+            <div class="permission-group">
+
+              <button class="permission-btn">
+                XEM
+              </button>
+
+              <button class="permission-btn">
+                THÊM
+              </button>
+
+              <button class="permission-btn">
+                SỬA
+              </button>
+
+              <button class="permission-btn">
+                XÓA
+              </button>
+
+            </div>
+
+          </td>
+
+          <td>
+
+            <div class="permission-group">
+
+              <button class="permission-btn">
+                XEM
+              </button>
+
+              <button class="permission-btn">
+                THÊM
+              </button>
+
+              <button class="permission-btn">
+                SỬA
+              </button>
+
+              <button class="permission-btn">
+                XÓA
+              </button>
+
+            </div>
+
+          </td>
+
+        </tr>
+
+        <tr>
+
+          <td class="permission-role">
+            KITCHEN
+          </td>
+
+          <td>
+
+            <div class="permission-group">
+
+              <button class="permission-btn">
+                XEM
+              </button>
+
+              <button class="permission-btn off">
+                THÊM
+              </button>
+
+              <button class="permission-btn off">
+                SỬA
+              </button>
+
+              <button class="permission-btn off">
+                XÓA
+              </button>
+
+            </div>
+
+          </td>
+
+          <td>
+
+            <div class="permission-group">
+
+              <button class="permission-btn">
+                XEM
+              </button>
+
+              <button class="permission-btn">
+                THÊM
+              </button>
+
+              <button class="permission-btn">
+                SỬA
+              </button>
+
+              <button class="permission-btn off">
+                XÓA
+              </button>
+
+            </div>
+
+          </td>
+
+          <td>
+
+            <div class="permission-group">
+
+              <button class="permission-btn">
+                XEM
+              </button>
+
+              <button class="permission-btn off">
+                THÊM
+              </button>
+
+              <button class="permission-btn">
+                SỬA
+              </button>
+
+              <button class="permission-btn off">
+                XÓA
+              </button>
+
+            </div>
+
+          </td>
+
+          <td>
+
+            <div class="permission-group">
+
+              <button class="permission-btn off">
+                XEM
+              </button>
+
+              <button class="permission-btn off">
+                THÊM
+              </button>
+
+              <button class="permission-btn off">
+                SỬA
+              </button>
+
+              <button class="permission-btn off">
+                XÓA
+              </button>
+
+            </div>
+
+          </td>
+
+        </tr>
+
+        <tr>
+
+          <td class="permission-role">
+            GUEST
+          </td>
+
+          <td>
+
+            <div class="permission-group">
+
+              <button class="permission-btn">
+                XEM
+              </button>
+
+              <button class="permission-btn off">
+                THÊM
+              </button>
+
+              <button class="permission-btn off">
+                SỬA
+              </button>
+
+              <button class="permission-btn off">
+                XÓA
+              </button>
+
+            </div>
+
+          </td>
+
+          <td>
+
+            <div class="permission-group">
+
+              <button class="permission-btn off">
+                XEM
+              </button>
+
+              <button class="permission-btn off">
+                THÊM
+              </button>
+
+              <button class="permission-btn off">
+                SỬA
+              </button>
+
+              <button class="permission-btn off">
+                XÓA
+              </button>
+
+            </div>
+
+          </td>
+
+          <td>
+
+            <div class="permission-group">
+
+              <button class="permission-btn">
+                XEM
+              </button>
+
+              <button class="permission-btn">
+                THÊM
+              </button>
+
+              <button class="permission-btn">
+                SỬA
+              </button>
+
+              <button class="permission-btn off">
+                XÓA
+              </button>
+
+            </div>
+
+          </td>
+
+          <td>
+
+            <div class="permission-group">
+
+              <button class="permission-btn off">
+                XEM
+              </button>
+
+              <button class="permission-btn off">
+                THÊM
+              </button>
+
+              <button class="permission-btn off">
+                SỬA
+              </button>
+
+              <button class="permission-btn off">
+                XÓA
+              </button>
+
+            </div>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>
+
+<!-- MODAL -->
+
+<div class="modal" id="modal">
+
+  <div class="modal-box">
+
+    <div class="modal-title">
+      Thêm nhân viên
+    </div>
+
+    <div class="form-group">
+
+      <label class="form-label">
+        Họ và tên
+      </label>
+
+      <input
+        type="text"
+        class="form-input"
+        id="staffName"
+      />
+
+    </div>
+
+    <div class="form-group">
+
+      <label class="form-label">
+        Username
+      </label>
+
+      <input
+        type="text"
+        class="form-input"
+        id="staffUsername"
+      />
+
+    </div>
+
+    <div class="form-group">
+
+      <label class="form-label">
+        Vai trò
+      </label>
+
+      <select
+        class="form-select"
+        id="staffRole"
+      >
+
+        <option value="ADMIN">
+          ADMIN
+        </option>
+
+        <option value="KITCHEN">
+          KITCHEN
+        </option>
+
+        <option value="GUEST">
+          GUEST
+        </option>
+
+      </select>
+
+    </div>
+
+    <div class="modal-footer">
+
+      <button class="cancel-btn" id="closeModalBtn">
+        Hủy
+      </button>
+
+      <button class="save-btn" id="saveBtn">
+        Lưu nhân viên
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+/* MODAL */
+
+const modal =
+  document.getElementById("modal");
+
+document
+  .getElementById("openModalBtn")
+  .onclick = () => {
+
+    modal.classList.add("active");
+
+};
+
+document
+  .getElementById("closeModalBtn")
+  .onclick = () => {
+
+    modal.classList.remove("active");
+
+};
+
+modal.onclick = (e) => {
+
+  if(e.target === modal){
+
+    modal.classList.remove("active");
+
+  }
+
+};
+
+/* ROLE STYLE */
+
+function getRoleClass(role){
+
+  if(role === "ADMIN") return "admin";
+
+  if(role === "KITCHEN") return "kitchen";
+
+  return "guest";
+
+}
+
+/* SAVE */
+
+document
+  .getElementById("saveBtn")
+  .onclick = () => {
+
+    const name =
+      document.getElementById("staffName").value;
+
+    const username =
+      document.getElementById("staffUsername").value;
+
+    const role =
+      document.getElementById("staffRole").value;
+
+    if(!name || !username){
+
+      alert("Nhập đầy đủ thông tin");
+
+      return;
+
+    }
+
+    const row =
+      document.createElement("div");
+
+    row.className = "table-row";
+
+    row.innerHTML = `
+
+      <div>
+
+        <div class="user-name">
+          ${name}
+        </div>
+
+        <div class="username">
+          @${username}
+        </div>
+
+      </div>
+
+      <div>
+
+        <span class="badge ${getRoleClass(role)}">
+          ${role}
+        </span>
+
+      </div>
+
+      <div>
+        ${new Date().toISOString().split("T")[0]}
+      </div>
+
+      <div class="status">
+
+        <div class="dot active-dot"></div>
+
+        ACTIVE
+
+      </div>
+
+      <div class="actions">
+
+        <button class="action-btn edit-btn">
+          Sửa
+        </button>
+
+        <button class="action-btn lock-btn">
+          Khóa
+        </button>
+
+        <button class="action-btn delete-btn delete-row">
+          Xóa
+        </button>
+
+      </div>
+
+    `;
+
+    document
+      .getElementById("staffList")
+      .appendChild(row);
+
+    attachDelete();
+
+    updateTotal();
+
+    modal.classList.remove("active");
+
+    document.getElementById("staffName").value = "";
+    document.getElementById("staffUsername").value = "";
+
+};
+
+/* DELETE */
+
+function attachDelete(){
+
+  document
+    .querySelectorAll(".delete-row")
+    .forEach(btn => {
+
+      btn.onclick = () => {
+
+        if(confirm("Xóa nhân viên này?")){
+
+          btn.closest(".table-row").remove();
+
+          updateTotal();
+
+        }
+
+      };
+
+  });
+
+}
+
+attachDelete();
+
+/* TOTAL */
+
+function updateTotal(){
+
+  document
+    .getElementById("totalStaff")
+    .innerText =
+      document.querySelectorAll(".table-row").length;
+
+}
+
+/* SEARCH */
+
+document
+  .getElementById("searchInput")
+  .addEventListener("input", filterStaff);
+
+document
+  .getElementById("roleFilter")
+  .addEventListener("change", filterStaff);
+
+function filterStaff(){
+
+  const keyword =
+    document
+      .getElementById("searchInput")
+      .value
+      .toLowerCase();
+
+  const role =
+    document
+      .getElementById("roleFilter")
+      .value;
+
+  document
+    .querySelectorAll(".table-row")
+    .forEach(row => {
+
+      const text =
+        row.innerText.toLowerCase();
+
+      const roleText =
+        row.querySelector(".badge").innerText;
+
+      const matchKeyword =
+        text.includes(keyword);
+
+      const matchRole =
+        role === "ALL" ||
+        roleText === role;
+
+      row.style.display =
+        matchKeyword && matchRole
+          ? "grid"
+          : "none";
+
+  });
+
+}
+
+/* TOGGLE PERMISSION */
+
+document
+  .querySelectorAll(".permission-btn")
+  .forEach(btn => {
+
+    btn.onclick = () => {
+
+      btn.classList.toggle("off");
+
+    };
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DoDo Reports</title>
+
+<!-- EXPORT WORD -->
+<script src="https://unpkg.com/html-docx-js/dist/html-docx.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+  background:#f3f4f6;
+  color:#0f172a;
+}
+
+/* HEADER */
+.topbar{
+  height:56px;
+  background:#fff;
+  border-bottom:1px solid #e5e7eb;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 14px;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.logo-box{
+  width:30px;
+  height:30px;
+  border-radius:6px;
+  background:#f97316;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+}
+
+.logo-text{
+  display:flex;
+  align-items:center;
+  gap:4px;
+  font-weight:700;
+}
+
+.report-text{
+  color:#f97316;
+  font-size:12px;
+}
+
+.admin-name{
+  color:#6b7280;
+  font-size:14px;
+}
+
+/* CONTAINER */
+.container{
+  width:1400px;
+  margin:26px auto;
+}
+
+/* TOP */
+.top-section{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:28px;
+}
+
+.page-title{
+  font-size:32px;
+  font-weight:800;
+  margin-bottom:6px;
+}
+
+.page-subtitle{
+  color:#6b7280;
+  font-size:15px;
+}
+
+.export-btn{
+  height:48px;
+  padding:0 24px;
+  border:none;
+  border-radius:14px;
+  background:#f97316;
+  color:#fff;
+  font-size:15px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+/* STATS */
+.stats-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:22px;
+  margin-bottom:28px;
+}
+
+.stat-card{
+  background:#fff;
+  border-radius:24px;
+  padding:24px;
+  border:1px solid #ececec;
+}
+
+.stat-label{
+  color:#6b7280;
+  font-size:14px;
+  margin-bottom:14px;
+}
+
+.stat-value{
+  font-size:34px;
+  font-weight:800;
+  margin-bottom:10px;
+}
+
+.stat-growth{
+  font-size:14px;
+  font-weight:700;
+  color:#16a34a;
+}
+
+/* CONTENT */
+.content-grid{
+  display:grid;
+  grid-template-columns:2fr 1fr;
+  gap:24px;
+}
+
+/* CHART */
+.chart-card{
+  background:#fff;
+  border-radius:28px;
+  padding:26px;
+  border:1px solid #ececec;
+}
+
+.card-title{
+  font-size:20px;
+  font-weight:800;
+  margin-bottom:26px;
+}
+
+.chart{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  height:320px;
+  gap:18px;
+}
+
+.bar-item{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+.bar{
+  width:100%;
+  border-radius:18px 18px 0 0;
+  background:#f97316;
+  position:relative;
+}
+
+.bar-value{
+  position:absolute;
+  top:-28px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:13px;
+  font-weight:700;
+}
+
+.bar-label{
+  margin-top:12px;
+  font-size:14px;
+  font-weight:700;
+  color:#6b7280;
+}
+
+/* RIGHT */
+.right-column{
+  display:flex;
+  flex-direction:column;
+  gap:24px;
+}
+
+.food-card{
+  background:#fff;
+  border-radius:28px;
+  padding:24px;
+  border:1px solid #ececec;
+}
+
+.food-list{
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+
+.food-item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.food-left{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.food-rank{
+  width:34px;
+  height:34px;
+  border-radius:12px;
+  background:#fff7ed;
+  color:#f97316;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:800;
+}
+
+.food-name{
+  font-size:15px;
+  font-weight:700;
+}
+
+.food-orders{
+  color:#6b7280;
+  font-size:13px;
+}
+
+.food-total{
+  font-size:15px;
+  font-weight:800;
+}
+
+/* TABLE */
+.table-card{
+  background:#fff;
+  border-radius:28px;
+  padding:24px;
+  border:1px solid #ececec;
+  margin-top:28px;
+}
+
+.table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+.table th{
+  text-align:left;
+  padding:18px 14px;
+  color:#6b7280;
+  font-size:13px;
+  border-bottom:1px solid #ececec;
+}
+
+.table td{
+  padding:18px 14px;
+  border-bottom:1px solid #f3f4f6;
+  font-size:14px;
+  font-weight:700;
+}
+
+.status{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  height:30px;
+  padding:0 14px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:700;
+}
+
+.success{
+  background:#dcfce7;
+  color:#16a34a;
+}
+
+.pending{
+  background:#fef3c7;
+  color:#ca8a04;
+}
+
+.summary-list{
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+
+.summary-item{
+  display:flex;
+  justify-content:space-between;
+}
+
+@media(max-width:1450px){
+
+  .container{
+    width:calc(100% - 30px);
+  }
+
+}
+
+@media(max-width:1100px){
+
+  .stats-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .content-grid{
+    grid-template-columns:1fr;
+  }
+
+}
+
+@media(max-width:700px){
+
+  .stats-grid{
+    grid-template-columns:1fr;
+  }
+
+  .top-section{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:18px;
+  }
+
+}
+
+/* NAV */
+
+.nav{
+  width:1150px;
+  margin:18px auto 0;
+  display:flex;
+  align-items:center;
+  gap:16px;
+  border-bottom:1px solid #e5e7eb;
+  padding-bottom:14px;
+}
+
+.nav button{
+  height:42px;
+  padding:0 22px;
+  border:none;
+  border-radius:14px;
+  background:transparent;
+  font-size:15px;
+  font-weight:700;
+  color:#4b5563;
+  cursor:pointer;
+}
+
+.nav .active{
+  background:#f97316;
+  color:#fff;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="topbar">
+
+  <div class="logo">
+
+    <div class="logo-box">
+      DD
+    </div>
+
+    <div class="logo-text">
+      <span>DoDo</span>
+      <span class="report-text">REPORTS</span>
+    </div>
+
+  </div>
+
+  <div class="admin-name">
+    Admin Restaurant
+  </div>
+
+</div>
+
+<!-- NAV -->
+
+<div class="nav">
+
+  <button>Báo cáo</button>
+  <button>Thực đơn</button>
+  <button>Kho hàng</button>
+  <button>Quản lý bàn</button>
+  <button class="active">Nhân sự</button>
+
+</div>
+
+<!-- CONTAINER -->
+<div class="container">
+
+  <!-- TOP -->
+  <div class="top-section">
+
+    <div>
+
+      <div class="page-title">
+        Báo cáo doanh thu
+      </div>
+
+      <div class="page-subtitle">
+        Tổng quan hoạt động nhà hàng hôm nay
+      </div>
+
+    </div>
+
+    <button class="export-btn" id="exportBtn">
+      Xuất Word
+    </button>
+
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-grid">
+
+    <div class="stat-card">
+      <div class="stat-label">Tổng doanh thu</div>
+      <div class="stat-value">24.580.000đ</div>
+      <div class="stat-growth">+12.4%</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-label">Tổng đơn hàng</div>
+      <div class="stat-value">482</div>
+      <div class="stat-growth">+8.1%</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-label">Khách hàng</div>
+      <div class="stat-value">391</div>
+      <div class="stat-growth">+5.6%</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-label">Món bán ra</div>
+      <div class="stat-value">1.248</div>
+      <div class="stat-growth">+18.9%</div>
+    </div>
+
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content-grid">
+
+    <!-- CHART -->
+    <div class="chart-card">
+
+      <div class="card-title">
+        Doanh thu 7 ngày gần đây
+      </div>
+
+      <div class="chart">
+
+        <div class="bar-item">
+          <div class="bar" style="height:180px;">
+            <div class="bar-value">3.2tr</div>
+          </div>
+          <div class="bar-label">T2</div>
+        </div>
+
+        <div class="bar-item">
+          <div class="bar" style="height:220px;">
+            <div class="bar-value">4.1tr</div>
+          </div>
+          <div class="bar-label">T3</div>
+        </div>
+
+        <div class="bar-item">
+          <div class="bar" style="height:170px;">
+            <div class="bar-value">2.8tr</div>
+          </div>
+          <div class="bar-label">T4</div>
+        </div>
+
+        <div class="bar-item">
+          <div class="bar" style="height:280px;">
+            <div class="bar-value">5.2tr</div>
+          </div>
+          <div class="bar-label">T5</div>
+        </div>
+
+        <div class="bar-item">
+          <div class="bar" style="height:250px;">
+            <div class="bar-value">4.8tr</div>
+          </div>
+          <div class="bar-label">T6</div>
+        </div>
+
+        <div class="bar-item">
+          <div class="bar" style="height:310px;">
+            <div class="bar-value">6.1tr</div>
+          </div>
+          <div class="bar-label">T7</div>
+        </div>
+
+        <div class="bar-item">
+          <div class="bar" style="height:260px;">
+            <div class="bar-value">5.0tr</div>
+          </div>
+          <div class="bar-label">CN</div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- RIGHT -->
+    <div class="right-column">
+
+      <div class="food-card">
+
+        <div class="card-title">
+          Món bán chạy
+        </div>
+
+        <div class="food-list">
+
+          <div class="food-item">
+
+            <div class="food-left">
+
+              <div class="food-rank">#1</div>
+
+              <div>
+                <div class="food-name">
+                  Phở Bò DoDo
+                </div>
+
+                <div class="food-orders">
+                  182 lượt bán
+                </div>
+              </div>
+
+            </div>
+
+            <div class="food-total">
+              11.8tr
+            </div>
+
+          </div>
+
+          <div class="food-item">
+
+            <div class="food-left">
+
+              <div class="food-rank">#2</div>
+
+              <div>
+                <div class="food-name">
+                  Bún Chả Hà Nội
+                </div>
+
+                <div class="food-orders">
+                  144 lượt bán
+                </div>
+              </div>
+
+            </div>
+
+            <div class="food-total">
+              8.2tr
+            </div>
+
+          </div>
+
+          <div class="food-item">
+
+            <div class="food-left">
+
+              <div class="food-rank">#3</div>
+
+              <div>
+                <div class="food-name">
+                  Trà Đào Cam Sả
+                </div>
+
+                <div class="food-orders">
+                  132 lượt bán
+                </div>
+              </div>
+
+            </div>
+
+            <div class="food-total">
+              4.6tr
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="food-card">
+
+        <div class="card-title">
+          Tổng kết hôm nay
+        </div>
+
+        <div class="summary-list">
+
+          <div class="summary-item">
+            <span>Bàn hoạt động</span>
+            <strong>18/20</strong>
+          </div>
+
+          <div class="summary-item">
+            <span>Đơn hoàn thành</span>
+            <strong>452</strong>
+          </div>
+
+          <div class="summary-item">
+            <span>Đơn huỷ</span>
+            <strong>12</strong>
+          </div>
+
+          <div class="summary-item">
+            <span>Thời gian phục vụ TB</span>
+            <strong>18 phút</strong>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- TABLE -->
+  <div class="table-card">
+
+    <div class="card-title">
+      Lịch sử thanh toán
+    </div>
+
+    <table class="table">
+
+      <thead>
+
+        <tr>
+          <th>Mã đơn</th>
+          <th>Bàn</th>
+          <th>Tổng tiền</th>
+          <th>Thanh toán</th>
+          <th>Trạng thái</th>
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr>
+          <td>#DD92831</td>
+          <td>Bàn 2</td>
+          <td>245.000đ</td>
+          <td>QR Banking</td>
+          <td>
+            <span class="status success">
+              Thành công
+            </span>
+          </td>
+        </tr>
+
+        <tr>
+          <td>#DD92832</td>
+          <td>Bàn 5</td>
+          <td>580.000đ</td>
+          <td>Tiền mặt</td>
+          <td>
+            <span class="status success">
+              Thành công
+            </span>
+          </td>
+        </tr>
+
+        <tr>
+          <td>#DD92833</td>
+          <td>Bàn 1</td>
+          <td>320.000đ</td>
+          <td>QR Banking</td>
+          <td>
+            <span class="status pending">
+              Đang xử lý
+            </span>
+          </td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>
+
+<script>
+
+/* EXPORT WORD */
+document.getElementById("exportBtn")
+.addEventListener("click", () => {
+
+  const content = `
+
+  <!DOCTYPE html>
+
+  <html>
+
+  <head>
+
+    <meta charset="utf-8">
+
+    <style>
+
+      body{
+        font-family:Arial;
+        padding:40px;
+        color:#111827;
+      }
+
+      h1{
+        text-align:center;
+        color:#f97316;
+        margin-bottom:10px;
+      }
+
+      .sub{
+        text-align:center;
+        color:#6b7280;
+        margin-bottom:40px;
+      }
+
+      table{
+        width:100%;
+        border-collapse:collapse;
+        margin-top:20px;
+      }
+
+      th{
+        background:#f97316;
+        color:white;
+        padding:12px;
+        border:1px solid #ddd;
+      }
+
+      td{
+        border:1px solid #ddd;
+        padding:12px;
+      }
+
+      .section{
+        margin-top:40px;
+      }
+
+    </style>
+
+  </head>
+
+  <body>
+
+    <h1>
+      BÁO CÁO DOANH THU DODO
+    </h1>
+
+    <div class="sub">
+      Ngày xuất:
+      ${new Date().toLocaleDateString("vi-VN")}
+    </div>
+
+    <h2>
+      Thống kê tổng quan
+    </h2>
+
+    <table>
+
+      <tr>
+        <th>Danh mục</th>
+        <th>Giá trị</th>
+      </tr>
+
+      <tr>
+        <td>Tổng doanh thu</td>
+        <td>24.580.000đ</td>
+      </tr>
+
+      <tr>
+        <td>Tổng đơn hàng</td>
+        <td>482</td>
+      </tr>
+
+      <tr>
+        <td>Khách hàng</td>
+        <td>391</td>
+      </tr>
+
+      <tr>
+        <td>Món bán ra</td>
+        <td>1.248</td>
+      </tr>
+
+    </table>
+
+    <div class="section">
+
+      <h2>
+        Lịch sử thanh toán
+      </h2>
+
+      <table>
+
+        <tr>
+
+          <th>Mã đơn</th>
+          <th>Bàn</th>
+          <th>Tổng tiền</th>
+          <th>Thanh toán</th>
+          <th>Trạng thái</th>
+
+        </tr>
+
+        <tr>
+          <td>#DD92831</td>
+          <td>Bàn 2</td>
+          <td>245.000đ</td>
+          <td>QR Banking</td>
+          <td>Thành công</td>
+        </tr>
+
+        <tr>
+          <td>#DD92832</td>
+          <td>Bàn 5</td>
+          <td>580.000đ</td>
+          <td>Tiền mặt</td>
+          <td>Thành công</td>
+        </tr>
+
+        <tr>
+          <td>#DD92833</td>
+          <td>Bàn 1</td>
+          <td>320.000đ</td>
+          <td>QR Banking</td>
+          <td>Đang xử lý</td>
+        </tr>
+
+      </table>
+
+    </div>
+
+  </body>
+
+  </html>
+
+  `;
+
+  const converted = window.htmlDocx.asBlob(content);
+
+  saveAs(
+    converted,
+    "Bao-cao-DoDo.docx"
+  );
+
+});
+
+</script>
+
+</body>
+</html>

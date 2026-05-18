@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DoDo Admin</title>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+  background:#f3f4f6;
+  color:#111827;
+}
+
+/* HEADER */
+.topbar{
+  height:56px;
+  background:#fff;
+  border-bottom:1px solid #e5e7eb;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 14px;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.logo-box{
+  width:36px;
+  height:36px;
+  border-radius:6px;
+  background:#ea580c;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+}
+
+.logo-text{
+  display:flex;
+  align-items:center;
+  gap:4px;
+  font-weight:800;
+  font-size:18px;
+}
+
+.logo-admin{
+  color:#ea580c;
+  font-size:12px;
+}
+
+.logout{
+  color:#6b7280;
+  font-size:14px;
+  cursor:pointer;
+}
+
+/* WRAPPER */
+.wrapper{
+  width:1230px;
+  margin:22px auto;
+}
+
+/* PANEL */
+.panel{
+  background:#fff;
+  border-radius:28px;
+  border:1px solid #e5e7eb;
+  overflow:hidden;
+}
+
+/* TOP */
+.panel-top{
+  height:82px;
+  padding:0 24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid #ececec;
+}
+
+.panel-title{
+  font-size:20px;
+  font-weight:800;
+}
+
+.add-btn{
+  height:42px;
+  padding:0 22px;
+  border:none;
+  border-radius:14px;
+  background:#f97316;
+  color:#fff;
+  font-weight:700;
+  cursor:pointer;
+}
+
+/* TABLE */
+.table-header,
+.table-row{
+  display:grid;
+  grid-template-columns:2.4fr 1fr 1.4fr 2.6fr;
+  align-items:center;
+}
+
+.table-header{
+  height:58px;
+  padding:0 24px;
+  border-bottom:1px solid #ececec;
+  color:#9ca3af;
+  font-size:12px;
+  font-weight:700;
+}
+
+.table-row{
+  min-height:80px;
+  padding:16px 24px;
+  border-bottom:1px solid #f3f4f6;
+}
+
+.product{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+.product img{
+  width:50px;
+  height:50px;
+  border-radius:14px;
+  object-fit:cover;
+}
+
+.product-name{
+  font-size:16px;
+  font-weight:800;
+  margin-bottom:4px;
+}
+
+.product-category{
+  font-size:12px;
+  color:#d1d5db;
+  font-weight:700;
+}
+
+.price{
+  font-size:16px;
+  font-weight:800;
+}
+
+/* STATUS */
+.status{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  height:28px;
+  padding:0 14px;
+  border-radius:999px;
+  font-size:11px;
+  font-weight:800;
+  width:max-content;
+}
+
+.available{
+  background:#dcfce7;
+  color:#16a34a;
+}
+
+.experimental{
+  background:#e0e7ff;
+  color:#4338ca;
+}
+
+.out{
+  background:#fef3c7;
+  color:#d97706;
+}
+
+/* ACTIONS */
+.actions{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.action-btn{
+  height:36px;
+  padding:0 14px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  font-size:12px;
+  font-weight:700;
+  color:#fff;
+}
+
+.warning{
+  background:#f59e0b;
+}
+
+.edit{
+  background:#4f46e5;
+}
+
+.hide{
+  background:#e11d48;
+}
+
+.delete{
+  background:#111827;
+}
+
+/* MODAL */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.45);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:999;
+}
+
+.modal.active{
+  display:flex;
+}
+
+.modal-box{
+  width:520px;
+  background:#fff;
+  border-radius:28px;
+  padding:28px;
+}
+
+.modal-title{
+  font-size:24px;
+  font-weight:800;
+  margin-bottom:24px;
+}
+
+.form-group{
+  margin-bottom:18px;
+}
+
+.form-label{
+  font-size:14px;
+  font-weight:700;
+  margin-bottom:8px;
+  display:block;
+}
+
+.form-input,
+.form-select{
+  width:100%;
+  height:48px;
+  border:1px solid #e5e7eb;
+  border-radius:14px;
+  padding:0 16px;
+  font-size:14px;
+}
+
+.modal-footer{
+  margin-top:28px;
+  display:flex;
+  justify-content:flex-end;
+  gap:12px;
+}
+
+.cancel-btn{
+  height:44px;
+  padding:0 20px;
+  border:none;
+  border-radius:14px;
+  background:#f3f4f6;
+  cursor:pointer;
+  font-weight:700;
+}
+
+.save-btn{
+  height:44px;
+  padding:0 22px;
+  border:none;
+  border-radius:14px;
+  background:#f97316;
+  color:#fff;
+  cursor:pointer;
+  font-weight:700;
+}
+
+@media(max-width:1300px){
+
+  .wrapper{
+    width:calc(100% - 30px);
+  }
+
+}
+
+@media(max-width:950px){
+
+  .table-header{
+    display:none;
+  }
+
+  .table-row{
+    grid-template-columns:1fr;
+    gap:16px;
+  }
+
+}
+
+/* NAV */
+
+.nav{
+  width:1150px;
+  margin:18px auto 0;
+  display:flex;
+  align-items:center;
+  gap:16px;
+  border-bottom:1px solid #e5e7eb;
+  padding-bottom:14px;
+}
+
+.nav button{
+  height:42px;
+  padding:0 22px;
+  border:none;
+  border-radius:14px;
+  background:transparent;
+  font-size:15px;
+  font-weight:700;
+  color:#4b5563;
+  cursor:pointer;
+}
+
+.nav .active{
+  background:#f97316;
+  color:#fff;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="topbar">
+
+  <div class="logo">
+
+    <div class="logo-box">
+      DD
+    </div>
+
+    <div class="logo-text">
+      <span>DoDo</span>
+
+      <span class="logo-admin">
+        ADMIN
+      </span>
+    </div>
+
+  </div>
+
+  <div class="logout">
+    Đăng xuất
+  </div>
+
+</div>
+
+<!-- NAV -->
+
+<div class="nav">
+
+  <button>Báo cáo</button>
+  <button class="active">Thực đơn</button>
+  <button>Kho hàng</button>
+  <button>Quản lý bàn</button>
+  <button>Nhân sự</button>
+
+</div>
+
+<!-- WRAPPER -->
+<div class="wrapper">
+
+  <div class="panel">
+
+    <!-- TOP -->
+    <div class="panel-top">
+
+      <div class="panel-title">
+        DANH MỤC THỰC ĐƠN
+      </div>
+
+      <button class="add-btn" id="openModalBtn">
+        + THÊM MÓN MỚI
+      </button>
+
+    </div>
+
+    <!-- HEADER -->
+    <div class="table-header">
+
+      <div>SẢN PHẨM</div>
+      <div>GIÁ BÁN</div>
+      <div>TRẠNG THÁI</div>
+      <div>HÀNH ĐỘNG NHANH</div>
+
+    </div>
+
+    <!-- LIST -->
+    <div id="menuList">
+
+      <!-- ITEM -->
+      <div class="table-row">
+
+        <div class="product">
+
+          <img src="https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?q=80&w=1200&auto=format&fit=crop"/>
+
+          <div>
+
+            <div class="product-name">
+              Phở Bò DoDo
+            </div>
+
+            <div class="product-category">
+              MAIN
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="price">
+          65.000đ
+        </div>
+
+        <div>
+
+          <span class="status available status-text">
+            AVAILABLE
+          </span>
+
+        </div>
+
+        <div class="actions">
+
+          <button class="action-btn warning warning-btn">
+            Cảnh báo
+          </button>
+
+          <button class="action-btn edit edit-btn">
+            Sửa
+          </button>
+
+          <button class="action-btn hide hide-btn">
+            Ẩn
+          </button>
+
+          <button class="action-btn delete delete-btn">
+            Xóa
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+
+  <div class="modal-box">
+
+    <div class="modal-title">
+      Thêm món mới
+    </div>
+
+    <div class="form-group">
+
+      <label class="form-label">
+        Tên món
+      </label>
+
+      <input
+        type="text"
+        class="form-input"
+        id="foodName"
+        placeholder="Ví dụ: Phở Bò Đặc Biệt"
+      />
+
+    </div>
+
+    <div class="form-group">
+
+      <label class="form-label">
+        Giá bán
+      </label>
+
+      <input
+        type="number"
+        class="form-input"
+        id="foodPrice"
+        placeholder="65000"
+      />
+
+    </div>
+
+    <div class="form-group">
+
+      <label class="form-label">
+        Danh mục
+      </label>
+
+      <select
+        class="form-select"
+        id="foodCategory"
+      >
+
+        <option value="MAIN">
+          MAIN
+        </option>
+
+        <option value="DRINK">
+          DRINK
+        </option>
+
+        <option value="APPETIZER">
+          APPETIZER
+        </option>
+
+      </select>
+
+    </div>
+
+    <div class="form-group">
+
+      <label class="form-label">
+        Link hình ảnh
+      </label>
+
+      <input
+        type="text"
+        class="form-input"
+        id="foodImage"
+        placeholder="https://..."
+      />
+
+    </div>
+
+    <div class="modal-footer">
+
+      <button class="cancel-btn" id="closeModalBtn">
+        Hủy
+      </button>
+
+      <button class="save-btn" id="saveFoodBtn">
+        Lưu món ăn
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+const modal =
+  document.getElementById("modal");
+
+const openModalBtn =
+  document.getElementById("openModalBtn");
+
+const closeModalBtn =
+  document.getElementById("closeModalBtn");
+
+const saveFoodBtn =
+  document.getElementById("saveFoodBtn");
+
+const menuList =
+  document.getElementById("menuList");
+
+/* OPEN */
+openModalBtn.onclick = () => {
+
+  modal.classList.add("active");
+
+};
+
+/* CLOSE */
+closeModalBtn.onclick = () => {
+
+  modal.classList.remove("active");
+
+};
+
+modal.onclick = (e) => {
+
+  if(e.target === modal){
+
+    modal.classList.remove("active");
+
+  }
+
+};
+
+/* FORMAT */
+function formatPrice(price){
+
+  return Number(price)
+    .toLocaleString("vi-VN") + "đ";
+
+}
+
+/* ADD FOOD */
+saveFoodBtn.onclick = () => {
+
+  const name =
+    document.getElementById("foodName").value;
+
+  const price =
+    document.getElementById("foodPrice").value;
+
+  const category =
+    document.getElementById("foodCategory").value;
+
+  const image =
+    document.getElementById("foodImage").value;
+
+  if(!name || !price || !image){
+
+    alert("Vui lòng nhập đầy đủ");
+
+    return;
+
+  }
+
+  const row =
+    document.createElement("div");
+
+  row.className = "table-row";
+
+  row.innerHTML = `
+
+    <div class="product">
+
+      <img src="${image}"/>
+
+      <div>
+
+        <div class="product-name">
+          ${name}
+        </div>
+
+        <div class="product-category">
+          ${category}
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="price">
+      ${formatPrice(price)}
+    </div>
+
+    <div>
+
+      <span class="status available status-text">
+        AVAILABLE
+      </span>
+
+    </div>
+
+    <div class="actions">
+
+      <button class="action-btn warning warning-btn">
+        Cảnh báo
+      </button>
+
+      <button class="action-btn edit edit-btn">
+        Sửa
+      </button>
+
+      <button class="action-btn hide hide-btn">
+        Ẩn
+      </button>
+
+      <button class="action-btn delete delete-btn">
+        Xóa
+      </button>
+
+    </div>
+
+  `;
+
+  menuList.appendChild(row);
+
+  attachActions();
+
+  document.getElementById("foodName").value = "";
+  document.getElementById("foodPrice").value = "";
+  document.getElementById("foodImage").value = "";
+
+  modal.classList.remove("active");
+
+};
+
+/* ACTIONS */
+function attachActions(){
+
+  /* DELETE */
+  document.querySelectorAll(".delete-btn")
+    .forEach(btn => {
+
+      btn.onclick = () => {
+
+        if(confirm("Bạn có chắc muốn xóa món này?")){
+
+          btn.closest(".table-row").remove();
+
+        }
+
+      };
+
+  });
+
+  /* HIDE */
+  document.querySelectorAll(".hide-btn")
+    .forEach(btn => {
+
+      btn.onclick = () => {
+
+        const row =
+          btn.closest(".table-row");
+
+        const status =
+          row.querySelector(".status-text");
+
+        if(status.innerText === "AVAILABLE"){
+
+          status.innerText = "OUT_OF_STOCK";
+
+          status.className =
+            "status out status-text";
+
+          btn.innerText = "Hiện";
+
+        }else{
+
+          status.innerText = "AVAILABLE";
+
+          status.className =
+            "status available status-text";
+
+          btn.innerText = "Ẩn";
+
+        }
+
+      };
+
+  });
+
+  /* WARNING */
+  document.querySelectorAll(".warning-btn")
+    .forEach(btn => {
+
+      btn.onclick = () => {
+
+        alert(
+          "Đã gửi cảnh báo tới bộ phận bếp"
+        );
+
+      };
+
+  });
+
+  /* EDIT */
+  document.querySelectorAll(".edit-btn")
+    .forEach(btn => {
+
+      btn.onclick = () => {
+
+        const row =
+          btn.closest(".table-row");
+
+        const nameEl =
+          row.querySelector(".product-name");
+
+        const priceEl =
+          row.querySelector(".price");
+
+        const currentName =
+          nameEl.innerText;
+
+        const currentPrice =
+          priceEl.innerText
+            .replaceAll(".","")
+            .replace("đ","");
+
+        const newName = prompt(
+          "Nhập tên mới",
+          currentName
+        );
+
+        if(!newName) return;
+
+        const newPrice = prompt(
+          "Nhập giá mới",
+          currentPrice
+        );
+
+        if(!newPrice) return;
+
+        nameEl.innerText = newName;
+
+        priceEl.innerText =
+          formatPrice(newPrice);
+
+        alert("Đã cập nhật món ăn");
+
+      };
+
+  });
+
+}
+
+attachActions();
+
+</script>
+
+</body>
+</html>

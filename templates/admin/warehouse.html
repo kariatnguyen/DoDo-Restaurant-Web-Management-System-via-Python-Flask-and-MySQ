@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DoDo Admin - Kho hàng</title>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+  background:#f3f4f6;
+  color:#111827;
+}
+
+/* HEADER */
+.topbar{
+  height:56px;
+  background:#fff;
+  border-bottom:1px solid #e5e7eb;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 14px;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.logo-box{
+  width:36px;
+  height:36px;
+  border-radius:6px;
+  background:#ea580c;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+}
+
+.logo-text{
+  display:flex;
+  align-items:center;
+  gap:4px;
+  font-weight:800;
+  font-size:18px;
+}
+
+.logo-admin{
+  color:#ea580c;
+  font-size:12px;
+}
+
+.logout{
+  color:#6b7280;
+  font-size:14px;
+  cursor:pointer;
+}
+
+/* WRAPPER */
+.wrapper{
+  width:1150px;
+  margin:20px auto;
+}
+
+/* MENU */
+.menu-tabs{
+  display:flex;
+  gap:14px;
+  margin-bottom:18px;
+}
+
+.menu-tab{
+  padding:12px 20px;
+  border-radius:14px;
+  background:#fff;
+  border:1px solid #ececec;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.menu-tab.active{
+  background:#f97316;
+  color:#fff;
+}
+
+/* PANEL */
+.panel{
+  background:#fff;
+  border-radius:28px;
+  border:1px solid #e5e7eb;
+  overflow:hidden;
+}
+
+.panel-top{
+  padding:22px 24px;
+  border-bottom:1px solid #ececec;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:14px;
+}
+
+.panel-title{
+  font-size:22px;
+  font-weight:800;
+}
+
+.top-actions{
+  display:flex;
+  gap:10px;
+}
+
+.orange-btn{
+  height:42px;
+  padding:0 18px;
+  border:none;
+  border-radius:14px;
+  background:#f97316;
+  color:#fff;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.gray-btn{
+  height:42px;
+  padding:0 18px;
+  border:none;
+  border-radius:14px;
+  background:#111827;
+  color:#fff;
+  font-weight:700;
+  cursor:pointer;
+}
+
+/* SEARCH */
+.search-box{
+  padding:20px 24px;
+  border-bottom:1px solid #ececec;
+}
+
+.search-input{
+  width:100%;
+  height:48px;
+  border:1px solid #e5e7eb;
+  border-radius:14px;
+  padding:0 16px;
+  font-size:14px;
+}
+
+/* TABLE */
+.table-header,
+.table-row{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr 1fr 1.4fr;
+  align-items:center;
+}
+
+.table-header{
+  padding:18px 24px;
+  border-bottom:1px solid #ececec;
+  color:#9ca3af;
+  font-size:12px;
+  font-weight:700;
+}
+
+.table-row{
+  padding:18px 24px;
+  border-bottom:1px solid #f3f4f6;
+}
+
+.material-name{
+  font-size:16px;
+  font-weight:700;
+}
+
+.stock{
+  font-weight:800;
+}
+
+.stock.low{
+  color:#e11d48;
+}
+
+.unit{
+  color:#9ca3af;
+  font-size:12px;
+  margin-left:4px;
+}
+
+.price{
+  font-weight:700;
+}
+
+.status{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  height:30px;
+  padding:0 14px;
+  border-radius:999px;
+  font-size:11px;
+  font-weight:800;
+  width:max-content;
+}
+
+.safe{
+  background:#dcfce7;
+  color:#16a34a;
+}
+
+.warning{
+  background:#ffe4e6;
+  color:#e11d48;
+}
+
+.actions{
+  display:flex;
+  gap:10px;
+}
+
+.action-btn{
+  height:34px;
+  padding:0 14px;
+  border:none;
+  border-radius:10px;
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.edit-btn{
+  background:#eef2ff;
+  color:#4338ca;
+}
+
+.delete-btn{
+  background:#111827;
+  color:#fff;
+}
+
+/* STATS */
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  margin-bottom:20px;
+}
+
+.stat-card{
+  background:#fff;
+  border-radius:24px;
+  padding:24px;
+  border:1px solid #ececec;
+}
+
+.stat-label{
+  color:#9ca3af;
+  font-size:13px;
+  margin-bottom:10px;
+}
+
+.stat-value{
+  font-size:30px;
+  font-weight:800;
+}
+
+/* MODAL */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.4);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:999;
+}
+
+.modal.active{
+  display:flex;
+}
+
+.modal-box{
+  width:520px;
+  background:#fff;
+  border-radius:28px;
+  padding:28px;
+}
+
+.modal-title{
+  font-size:24px;
+  font-weight:800;
+  margin-bottom:24px;
+}
+
+.form-group{
+  margin-bottom:18px;
+}
+
+.form-label{
+  display:block;
+  margin-bottom:8px;
+  font-size:14px;
+  font-weight:700;
+}
+
+.form-input,
+.form-select{
+  width:100%;
+  height:48px;
+  border:1px solid #e5e7eb;
+  border-radius:14px;
+  padding:0 16px;
+}
+
+.modal-footer{
+  margin-top:26px;
+  display:flex;
+  justify-content:flex-end;
+  gap:12px;
+}
+
+.cancel-btn{
+  height:44px;
+  padding:0 18px;
+  border:none;
+  border-radius:14px;
+  background:#f3f4f6;
+  cursor:pointer;
+  font-weight:700;
+}
+
+.save-btn{
+  height:44px;
+  padding:0 22px;
+  border:none;
+  border-radius:14px;
+  background:#f97316;
+  color:#fff;
+  cursor:pointer;
+  font-weight:700;
+}
+
+@media(max-width:1200px){
+
+  .wrapper{
+    width:calc(100% - 30px);
+  }
+
+}
+
+@media(max-width:900px){
+
+  .table-header{
+    display:none;
+  }
+
+  .table-row{
+    grid-template-columns:1fr;
+    gap:14px;
+  }
+
+  .stats{
+    grid-template-columns:1fr;
+  }
+
+}
+
+/* NAV */
+
+.nav{
+  width:1150px;
+  margin:18px auto 0;
+  display:flex;
+  align-items:center;
+  gap:16px;
+  border-bottom:1px solid #e5e7eb;
+  padding-bottom:14px;
+}
+
+.nav button{
+  height:42px;
+  padding:0 22px;
+  border:none;
+  border-radius:14px;
+  background:transparent;
+  font-size:15px;
+  font-weight:700;
+  color:#4b5563;
+  cursor:pointer;
+}
+
+.nav .active{
+  background:#f97316;
+  color:#fff;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="topbar">
+
+  <div class="logo">
+
+    <div class="logo-box">
+      DD
+    </div>
+
+    <div class="logo-text">
+      <span>DoDo</span>
+      <span class="logo-admin">ADMIN</span>
+    </div>
+
+  </div>
+
+  <div class="logout">
+    Đăng xuất
+  </div>
+
+</div>
+
+<!-- NAV -->
+
+<div class="nav">
+
+  <button>Báo cáo</button>
+  <button>Thực đơn</button>
+  <button>Kho hàng</button>
+  <button>Quản lý bàn</button>
+  <button class="active">Nhân sự</button>
+
+</div>
+
+<!-- WRAPPER -->
+<div class="wrapper">
+
+  <!-- STATS -->
+  <div class="stats">
+
+    <div class="stat-card">
+
+      <div class="stat-label">
+        Tổng nguyên liệu
+      </div>
+
+      <div class="stat-value" id="totalItems">
+        0
+      </div>
+
+    </div>
+
+    <div class="stat-card">
+
+      <div class="stat-label">
+        Nguyên liệu sắp hết
+      </div>
+
+      <div class="stat-value" id="lowStock">
+        0
+      </div>
+
+    </div>
+
+    <div class="stat-card">
+
+      <div class="stat-label">
+        Tổng giá trị kho
+      </div>
+
+      <div class="stat-value" id="inventoryValue">
+        0đ
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- PANEL -->
+  <div class="panel">
+
+    <div class="panel-top">
+
+      <div class="panel-title">
+        QUẢN LÝ KHO NGUYÊN LIỆU
+      </div>
+
+      <div class="top-actions">
+
+        <button class="orange-btn" id="openModalBtn">
+          Nhập kho hàng loạt
+        </button>
+
+        <button class="gray-btn" id="exportBtn">
+          Xuất báo cáo Word
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- SEARCH -->
+    <div class="search-box">
+
+      <input
+        type="text"
+        class="search-input"
+        id="searchInput"
+        placeholder="Tìm nguyên liệu..."
+      />
+
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-header">
+
+      <div>TÊN NGUYÊN LIỆU</div>
+      <div>TỒN KHO</div>
+      <div>GIÁ NHẬP</div>
+      <div>TRẠNG THÁI</div>
+      <div>HÀNH ĐỘNG</div>
+
+    </div>
+
+    <!-- LIST -->
+    <div id="inventoryList"></div>
+
+  </div>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+
+  <div class="modal-box">
+
+    <div class="modal-title">
+      Nhập nguyên liệu
+    </div>
+
+    <div class="form-group">
+
+      <label class="form-label">
+        Tên nguyên liệu
+      </label>
+
+      <input
+        type="text"
+        class="form-input"
+        id="materialName"
+        placeholder="Ví dụ: Thịt bò phi lê"
+      />
+
+    </div>
+
+    <div class="form-group">
+
+      <label class="form-label">
+        Số lượng
+      </label>
+
+      <input
+        type="number"
+        class="form-input"
+        id="materialStock"
+        placeholder="12"
+      />
+
+    </div>
+
+    <div class="form-group">
+
+      <label class="form-label">
+        Đơn vị
+      </label>
+
+      <select class="form-select" id="materialUnit">
+
+        <option value="KG">KG</option>
+        <option value="BOX">BOX</option>
+        <option value="CHAI">CHAI</option>
+        <option value="CÂN">CÂN</option>
+
+      </select>
+
+    </div>
+
+    <div class="form-group">
+
+      <label class="form-label">
+        Giá nhập
+      </label>
+
+      <input
+        type="number"
+        class="form-input"
+        id="materialPrice"
+        placeholder="250000"
+      />
+
+    </div>
+
+    <div class="modal-footer">
+
+      <button class="cancel-btn" id="closeModalBtn">
+        Hủy
+      </button>
+
+      <button class="save-btn" id="saveBtn">
+        Lưu nguyên liệu
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+const inventoryList =
+  document.getElementById("inventoryList");
+
+const modal =
+  document.getElementById("modal");
+
+const openModalBtn =
+  document.getElementById("openModalBtn");
+
+const closeModalBtn =
+  document.getElementById("closeModalBtn");
+
+const saveBtn =
+  document.getElementById("saveBtn");
+
+const searchInput =
+  document.getElementById("searchInput");
+
+let inventory =
+  JSON.parse(localStorage.getItem("inventoryData")) || [
+
+    {
+      id:1,
+      name:"Thịt bò phi lê",
+      stock:12.5,
+      unit:"KG",
+      price:280000
+    },
+
+    {
+      id:2,
+      name:"Bánh phở tươi",
+      stock:25,
+      unit:"KG",
+      price:22000
+    },
+
+    {
+      id:3,
+      name:"Tôm thẻ chân trắng",
+      stock:8,
+      unit:"KG",
+      price:320000
+    }
+
+  ];
+
+/* SAVE STORAGE */
+function saveStorage(){
+
+  localStorage.setItem(
+    "inventoryData",
+    JSON.stringify(inventory)
+  );
+
+}
+
+/* FORMAT */
+function formatPrice(price){
+
+  return Number(price)
+    .toLocaleString("vi-VN") + "đ";
+
+}
+
+/* STATUS */
+function getStatus(stock){
+
+  if(stock <= 10){
+
+    return `
+      <span class="status warning">
+        NHẬP HÀNG NGAY
+      </span>
+    `;
+
+  }
+
+  return `
+    <span class="status safe">
+      AN TOÀN
+    </span>
+  `;
+
+}
+
+/* RENDER */
+function renderInventory(data = inventory){
+
+  inventoryList.innerHTML = "";
+
+  let totalValue = 0;
+  let lowStock = 0;
+
+  data.forEach(item => {
+
+    totalValue += item.stock * item.price;
+
+    if(item.stock <= 10){
+      lowStock++;
+    }
+
+    const row =
+      document.createElement("div");
+
+    row.className = "table-row";
+
+    row.innerHTML = `
+
+      <div class="material-name">
+        ${item.name}
+      </div>
+
+      <div class="stock ${item.stock <= 10 ? "low" : ""}">
+        ${item.stock.toFixed(2)}
+        <span class="unit">
+          ${item.unit}
+        </span>
+      </div>
+
+      <div class="price">
+        ${formatPrice(item.price)}
+      </div>
+
+      <div>
+        ${getStatus(item.stock)}
+      </div>
+
+      <div class="actions">
+
+        <button
+          class="action-btn edit-btn"
+          onclick="editItem(${item.id})">
+
+          Sửa
+
+        </button>
+
+        <button
+          class="action-btn delete-btn"
+          onclick="deleteItem(${item.id})">
+
+          Xóa
+
+        </button>
+
+      </div>
+
+    `;
+
+    inventoryList.appendChild(row);
+
+  });
+
+  document.getElementById("totalItems")
+    .innerHTML = inventory.length;
+
+  document.getElementById("lowStock")
+    .innerHTML = lowStock;
+
+  document.getElementById("inventoryValue")
+    .innerHTML = formatPrice(totalValue);
+
+}
+
+/* OPEN */
+openModalBtn.onclick = () => {
+
+  modal.classList.add("active");
+
+};
+
+/* CLOSE */
+closeModalBtn.onclick = () => {
+
+  modal.classList.remove("active");
+
+};
+
+modal.onclick = (e) => {
+
+  if(e.target === modal){
+
+    modal.classList.remove("active");
+
+  }
+
+};
+
+/* SAVE */
+saveBtn.onclick = () => {
+
+  const name =
+    document.getElementById("materialName").value;
+
+  const stock =
+    document.getElementById("materialStock").value;
+
+  const unit =
+    document.getElementById("materialUnit").value;
+
+  const price =
+    document.getElementById("materialPrice").value;
+
+  if(!name || !stock || !price){
+
+    alert("Vui lòng nhập đầy đủ");
+
+    return;
+
+  }
+
+  inventory.push({
+
+    id:Date.now(),
+    name,
+    stock:Number(stock),
+    unit,
+    price:Number(price)
+
+  });
+
+  saveStorage();
+
+  renderInventory();
+
+  modal.classList.remove("active");
+
+  document.getElementById("materialName").value = "";
+  document.getElementById("materialStock").value = "";
+  document.getElementById("materialPrice").value = "";
+
+};
+
+/* DELETE */
+function deleteItem(id){
+
+  if(confirm("Xóa nguyên liệu này?")){
+
+    inventory =
+      inventory.filter(item => item.id !== id);
+
+    saveStorage();
+
+    renderInventory();
+
+  }
+
+}
+
+/* EDIT */
+function editItem(id){
+
+  const item =
+    inventory.find(i => i.id === id);
+
+  const newStock =
+    prompt(
+      "Nhập số lượng mới",
+      item.stock
+    );
+
+  if(newStock !== null){
+
+    item.stock = Number(newStock);
+
+    saveStorage();
+
+    renderInventory();
+
+  }
+
+}
+
+/* SEARCH */
+searchInput.oninput = () => {
+
+  const keyword =
+    searchInput.value.toLowerCase();
+
+  const filtered =
+    inventory.filter(item =>
+      item.name.toLowerCase()
+      .includes(keyword)
+    );
+
+  renderInventory(filtered);
+
+};
+
+/* EXPORT WORD */
+document.getElementById("exportBtn")
+.onclick = () => {
+
+  let html = `
+
+    <html xmlns:o='urn:schemas-microsoft-com:office:office'
+    xmlns:w='urn:schemas-microsoft-com:office:word'>
+
+    <head>
+      <meta charset='utf-8'>
+      <title>Báo cáo kho hàng</title>
+    </head>
+
+    <body>
+
+      <h1>
+        BÁO CÁO KHO HÀNG DODO
+      </h1>
+
+      <table border='1' cellspacing='0' cellpadding='8'>
+
+        <tr>
+          <th>Tên nguyên liệu</th>
+          <th>Tồn kho</th>
+          <th>Đơn vị</th>
+          <th>Giá nhập</th>
+        </tr>
+
+  `;
+
+  inventory.forEach(item => {
+
+    html += `
+
+      <tr>
+
+        <td>${item.name}</td>
+
+        <td>${item.stock}</td>
+
+        <td>${item.unit}</td>
+
+        <td>${formatPrice(item.price)}</td>
+
+      </tr>
+
+    `;
+
+  });
+
+  html += `
+      </table>
+    </body>
+    </html>
+  `;
+
+  const blob =
+    new Blob(
+      ['\ufeff', html],
+      {type:'application/msword'}
+    );
+
+  const url =
+    URL.createObjectURL(blob);
+
+  const a =
+    document.createElement("a");
+
+  a.href = url;
+
+  a.download = "bao-cao-kho-hang.doc";
+
+  document.body.appendChild(a);
+
+  a.click();
+
+  document.body.removeChild(a);
+
+};
+
+/* INIT */
+renderInventory();
+
+</script>
+
+</body>
+</html>
